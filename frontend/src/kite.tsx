@@ -2,7 +2,7 @@ import {useEffect,useMemo,useRef,useState} from 'react'
 import type {FormEvent} from 'react'
 import {CandlestickSeries,createChart} from 'lightweight-charts'
 import type {IChartApi,ISeriesApi,UTCTimestamp} from 'lightweight-charts'
-import {Activity,ArrowUpRight,CandlestickChart,CircleDot,Copy,KeyRound,Link2,Radio,RefreshCw} from 'lucide-react'
+import {Activity,ArrowRight,ArrowUpRight,CandlestickChart,CircleDot,Copy,KeyRound,Link2,Radio,RefreshCw} from 'lucide-react'
 import {useApp} from './context'
 import {api,dateLabel,msg,num,pct,symbolLabel,timeLabel,useRead} from './lib'
 import {Badge,Empty,ErrorBox,Field,Fields,PageHead,PanelHeader,SymbolSelect,TextLink} from './ui'
@@ -149,7 +149,7 @@ function addMinute(series:Record<string,Minute[]>,quote:KiteQuote){
 }
 
 export function LiveMarket(){
-  const {session,signIn}=useApp()
+  const {market,session,signIn}=useApp()
   const kite=useRead<KiteStatus>('/kite/status'+(session?.user?'?view=private':''))
   const [symbol,setSymbol]=useState('NIFTY50')
   const [quotes,setQuotes]=useState<Record<string,KiteQuote>>({})
@@ -207,6 +207,7 @@ export function LiveMarket(){
   return <main className="main">
     <PageHead eyebrow="ZERODHA KITE CONNECT" title="Live market" subtitle="NSE watchlist quotes and one-minute candles from your Kite Connect session.">
       <Badge tone={state==='Connected'&&recentlyQuoted?'green':'amber'}><CircleDot size={12}/> {connected?state==='Connected'?(recentlyQuoted?'Live ticks':'Awaiting recent quote'):state:'Zerodha connection required'}</Badge>
+      {market?.data_mode==='archive'&&market.day&&<TextLink to="/">Historical overview <ArrowRight size={14}/></TextLink>}
     </PageHead>
     {!session?.user?<section className="panel"><Empty icon={<Radio size={20}/>} text="Sign in to Alpha Nexus to view your private Zerodha feed."><button className="btn primary" onClick={signIn}>Sign in</button></Empty></section>:
       !connected?<section className="panel"><Empty icon={<Radio size={20}/>} text="Connect your Kite Connect app to load prices and charts."><TextLink to="/connections">Open data connections</TextLink></Empty></section>:<>

@@ -451,7 +451,7 @@ class TokenInput(BaseModel):
 
 
 @app.get("/api/status")
-def status(user=Depends(optional_user)):
+def status(user=Depends(research_access)):
     kite_connected = kite_status(user)["connected"]
     kite_state = "Kite session authorised" if kite_connected else "Requires Kite Connect market-data access"
     with s.db() as conn:

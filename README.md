@@ -46,7 +46,7 @@ RELIANCE,2021-04-29,Buy,1,2000,2
 
 Railway builds the root Dockerfile with `railway.toml`. Attach one persistent volume at `/var/lib/alpha` for account sessions, personal research records and encrypted brokerage settings. Set `PORT=3000`, `ALPHA_PREVIEW=0`, `ALPHA_OPEN_REGISTRATION=1`, `ALPHA_COOKIE_SECURE=1`, and set `ALPHA_PUBLIC_ORIGIN` to the exact HTTPS origin of the service. Store a generated Fernet key in `ALPHA_FERNET_KEY` as a Railway variable and keep it stable across deployments. `RAILWAY_RUN_UID=0` lets the launcher initialise the mounted directory before dropping to the container's non-root runtime user. The health route is `/api/health`.
 
-The public sign-in page shows three dated NSE reference closes and lets visitors create an account. It starts from a separate database. A clean Railway deployment bundles instrument names and symbols only. Each user can authorise their own Zerodha feed and sync prices for personal use. To enable a shared market archive, mount a data file with permission for the intended display and set `ALPHA_ARCHIVE` to its path. The repository contains application code and public instrument metadata.
+Visitors can create an account from the public sign-in page. Market prices and research require sign-in. A clean Railway deployment starts from a separate database and bundles instrument names and symbols only. Each user can authorise their own Zerodha feed and sync prices for personal use. To enable a shared market archive, mount a data file with permission for the intended display and set `ALPHA_ARCHIVE` to its path. The repository contains application code and public instrument metadata.
 
 ## Deploy privately
 

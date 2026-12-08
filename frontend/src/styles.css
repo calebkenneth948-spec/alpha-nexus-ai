@@ -487,17 +487,7 @@ details .fields{padding-top:9px}
 .login-brand{padding:0 0 22px;border-bottom:1px solid var(--line)}
 .login-grid{display:grid;grid-template-columns:minmax(0,1.09fr) minmax(0,.91fr);gap:clamp(36px,7vw,108px);align-items:center;padding-top:clamp(49px,12vh,130px)}
 .login-overview h1{font:700 clamp(35px,4.5vw,56px)/1.06 var(--display);letter-spacing:-.048em;margin:0;color:var(--text)}
-.login-overview>p{font-size:14px;color:var(--muted);margin:14px 0 28px;max-width:355px}
-.login-prices{border-top:1px solid var(--line)}
-.login-prices-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 7px;font-size:13px}
-.login-prices-heading a{font-size:11px;color:var(--muted);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.login-prices-heading a:hover{color:var(--green)}
-.login-prices ul{list-style:none;margin:0;padding:0}
-.login-prices li{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding:12px 0}
-.login-prices li span{min-width:0}
-.login-prices li strong{font-family:var(--mono);font-size:12px}
-.login-prices li small{display:block;margin-top:3px;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.login-prices li b{font:600 15px var(--mono);white-space:nowrap}
+.login-overview>p{font-size:14px;color:var(--muted);margin:14px 0 0;max-width:355px}
 .login-form-card{padding:27px}
 .login-form-card h2{font:700 26px/1.2 var(--display);letter-spacing:-.025em;margin:0 0 19px}
 .login-form-card .auth-form{padding:0;gap:15px}

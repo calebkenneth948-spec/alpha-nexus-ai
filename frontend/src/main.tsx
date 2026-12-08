@@ -6,7 +6,7 @@ import {AppContext,useApp} from './context'
 import {Dashboard} from './dashboard'
 import {Backtesting,Derivatives,Risk} from './lab'
 import {LiveMarket} from './kite'
-import {api,dateLabel,msg,num,rs,stockUrl,symbolLabel,useRead} from './lib'
+import {api,dateLabel,msg,num,stockUrl,symbolLabel,useRead} from './lib'
 import {AssistantPage,NewsPage,Scanner,StockPage} from './research'
 import {Badge,Change,Empty,ErrorBox,Field,Loading,Logo,Modal,TextLink} from './ui'
 import {Alerts,Connections,Paper,Portfolio} from './workspace'
@@ -97,12 +97,6 @@ function SearchModal({onClose}:{onClose:()=>void}){
       <span className="ticker-avatar neutral">{q.symbol.slice(0,2)}</span><span><strong>{symbolLabel(q.symbol)}</strong><small>{q.name}</small></span><span className="search-result-price"><strong>{num(markBySymbol.get(q.symbol)?.price)}</strong><Change value={markBySymbol.get(q.symbol)?.pct??null}/></span><ArrowUpRight size={15}/></button>):<Empty text="No instruments found in the available universe."/>}</div></div></Modal>
 }
 
-const referencePrices = [
-  {symbol:'RELIANCE', name:'Reliance Industries', price:1994.50},
-  {symbol:'TCS', name:'Tata Consultancy Services', price:3035.65},
-  {symbol:'INFY', name:'Infosys', price:1354.35},
-]
-
 function AuthForm({onSuccess,onModeChange}:{onSuccess?:()=>void;onModeChange?:(register:boolean)=>void}){
   const {session,refreshSession,notify}=useApp()
   const [register,setRegister]=useState(false)
@@ -142,10 +136,6 @@ function LoginPage(){
       <section className="login-overview" aria-labelledby="login-market-title">
         <h1 id="login-market-title">Indian market research</h1>
         <p>Research stocks and manage your personal Zerodha watchlist.</p>
-        <div className="login-prices" aria-label="Historical NSE closing prices">
-          <div className="login-prices-heading"><strong>Stock prices</strong><a href="https://www.kaggle.com/datasets/rohanrao/nifty50-stock-market-data" target="_blank" rel="noreferrer">30 Apr 2021 close <ExternalLink size={12}/></a></div>
-          <ul>{referencePrices.map(stock=><li key={stock.symbol}><span><strong>{stock.symbol}</strong><small>{stock.name}</small></span><b>{rs(stock.price)}</b></li>)}</ul>
-        </div>
       </section>
       <section className="panel login-form-card" aria-labelledby="login-title">
         <h2 id="login-title">{register?'Create your account':'Sign in'}</h2>
