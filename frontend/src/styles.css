@@ -218,6 +218,7 @@ select.interval{font-size:10px;padding:5px 14px 5px 7px}
 .radar-footer{padding:9px 16px;border-top:1px solid var(--line-soft);min-height:35px}
 .radar-footer .text-btn{width:100%;justify-content:space-between}
 .analytics-grid{display:grid;grid-template-columns:1fr 1.16fr 1fr;gap:15px;margin-top:15px}
+.analytics-grid:has(> :only-child){grid-template-columns:1fr}
 .breadth-body,.outlook-body{padding:12px 16px 15px}
 .breadth-label{display:flex;align-items:center;justify-content:space-between;gap:5px}
 .breadth-label strong{font:700 29px var(--display);letter-spacing:-.03em}

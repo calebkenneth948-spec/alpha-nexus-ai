@@ -10,6 +10,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 ALPHA_PREVIEW=0 ALPHA_COOKIE_SE
 WORKDIR /app
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt && groupadd -r alpha && useradd -r -g alpha alpha && install -d -o alpha -g alpha /var/lib/alpha
+ARG ALPHA_SEED_OPEN_EQUITIES=0
+COPY backend/seed.py backend/seed.py
+RUN if [ "$ALPHA_SEED_OPEN_EQUITIES" = "1" ]; then python -m backend.seed --download-equities /app/data/equities.json.gz; fi
 COPY --chown=alpha:alpha backend backend
 COPY --chown=alpha:alpha --from=web /build/dist frontend/dist
 USER alpha

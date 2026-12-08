@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = Path(os.getenv("ALPHA_DATA_DIR", ROOT / "data"))
 DB = DATA / "terminal.sqlite3"
 ARCHIVE = Path(os.getenv("ALPHA_ARCHIVE", ROOT / "data" / "archive.json.gz"))
+BUNDLED_EQUITIES = ROOT / "data" / "equities.json.gz"
 COLUMNS = "day,open,high,low,close,volume"
 
 
@@ -47,8 +48,14 @@ def init():
         if "source" not in columns:
             conn.execute("ALTER TABLE provider_series ADD COLUMN source TEXT NOT NULL DEFAULT 'upstox'")
     with db(True) as conn:
-        if ARCHIVE.exists() and not conn.execute("SELECT 1 FROM candles LIMIT 1").fetchone():
-            with gzip.open(ARCHIVE, "rt", encoding="utf-8") as archive:
+        if not conn.execute("SELECT 1 FROM instruments LIMIT 1").fetchone():
+            catalog = json.loads((ROOT / "backend" / "instrument_catalog.json").read_text())
+            conn.executemany("INSERT INTO instruments VALUES (?,?,?,?,?,?)",
+                             [(item["symbol"], item["name"], item["sector"], item["type"], item["key"],
+                               "NSE instrument catalogue") for item in catalog])
+        archive_path = ARCHIVE if ARCHIVE.is_file() else BUNDLED_EQUITIES
+        if archive_path.is_file() and not conn.execute("SELECT 1 FROM candles LIMIT 1").fetchone():
+            with gzip.open(archive_path, "rt", encoding="utf-8") as archive:
                 for item in json.load(archive):
                     conn.execute("INSERT INTO instruments VALUES (?,?,?,?,?,?) "
                                  "ON CONFLICT(symbol) DO UPDATE SET name=excluded.name,sector=excluded.sector,"
@@ -56,11 +63,6 @@ def init():
                                  (item["symbol"], item["name"], item["sector"], item["type"], item["key"], item["source"]))
                     conn.executemany("INSERT INTO candles VALUES (?,?,?,?,?,?,?)",
                                      [(item["symbol"], *bar) for bar in item["bars"]])
-        elif not conn.execute("SELECT 1 FROM instruments LIMIT 1").fetchone():
-            catalog = json.loads((ROOT / "backend" / "instrument_catalog.json").read_text())
-            conn.executemany("INSERT INTO instruments VALUES (?,?,?,?,?,?)",
-                             [(item["symbol"], item["name"], item["sector"], item["type"], item["key"],
-                               "NSE instrument catalogue") for item in catalog])
 
 
 def bars(conn, symbol, user=None):

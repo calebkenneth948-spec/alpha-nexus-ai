@@ -332,7 +332,9 @@ def market(user=Depends(research_access), mode: str = "archive"):
     decl = sum(x["pct"] < 0 for x in breadth)
     radar = sorted((x for x in breadth if x["signal"]), key=lambda x: x["signal"]["strength"], reverse=True)
     featured = [by_symbol[x] for x in FEATURED if x in by_symbol]
-    if mode == "broker":
+    if mode == "archive" and not featured:
+        featured = [by_symbol[x] for x in TICKER if x in by_symbol][:4] or universe[:4]
+    elif mode == "broker":
         featured += [x for x in universe if x["symbol"] not in FEATURED][:max(0, 4 - len(featured))]
     return {"ticker": [by_symbol[x] for x in TICKER if x in by_symbol],
             "featured": featured,

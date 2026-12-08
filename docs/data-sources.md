@@ -14,7 +14,9 @@ Acquire the two dataset ZIP files from their catalogue pages. Then build and imp
 python -m backend.seed /path/to/equities.zip /path/to/indices.zip
 ```
 
-The command writes `data/archive.json.gz`. The service imports it when its database contains no instruments. `ALPHA_ARCHIVE` can point to a different authorised archive in the same format. Keep historical metadata and corporate actions consistent with the data used for research. The bundled seed procedure targets the specific two archives above.
+The command writes `data/archive.json.gz`. The service imports it when its historical candle table is empty. `ALPHA_ARCHIVE` can point to a different authorised archive in the same format. Keep historical metadata and corporate actions consistent with the data used for research.
+
+The Railway build can include an equity-only snapshot from version 15 of Rohan Rao’s CC0 dataset with `ALPHA_SEED_OPEN_EQUITIES=1`. It uses the same dates and preserves the source label for each series. The archive is served through signed-in market research routes. The public deployment can chart its 49 equities as of 30 April 2021.
 
 ## Broker end-of-day data
 

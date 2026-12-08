@@ -85,7 +85,7 @@ export function Dashboard(){
     <ErrorBox error={marketError||additional.error}/>
     {!market&&!marketError&&!additional.error?<Loading/>:market&&!market.featured.length?<Empty text={archiveView?'Load a historical archive to explore the terminal.':'Connect Zerodha and sync daily candles to populate your market overview.'}><button className="btn" onClick={()=>go('/connections')}>Data connections</button></Empty>:null}
     {!!market?.featured.length&&<>
-      <section className="market-cards" aria-label="Market indices">{market.featured.map((q,i)=><MarketCard key={q.symbol} quote={q} index={i} active={selected===q.symbol} onSelect={()=>setActive(q.symbol)}/>)}</section>
+      <section className="market-cards" aria-label={market.featured.every(q=>q.kind==='Index')?'Market indices':'Featured instruments'}>{market.featured.map((q,i)=><MarketCard key={q.symbol} quote={q} index={i} active={selected===q.symbol} onSelect={()=>setActive(q.symbol)}/>)}</section>
       <div className="dashboard-grid">
         <div><ErrorBox error={stock.error}/><ChartPanel stock={stock.data} quotes={chartQuotes} active={selected} onSelect={setActive}/></div>
         <section className="panel radar">
@@ -97,13 +97,13 @@ export function Dashboard(){
       </div>
       <div className="analytics-grid">
         <Breadth market={market}/>
-        <Sectors quotes={market.sectors}/>
-        <section className="panel outlook">
+        {!!market.sectors.length&&<Sectors quotes={market.sectors}/>}
+        {overview&&<section className="panel outlook">
           <PanelHeader icon={<Sparkles size={17}/>} title="Market outlook" sub="Rule-based regime assessment"/>
           <div className="outlook-body"><Badge tone={marketState.includes('Bearish')?'red':marketState.includes('Bullish')?'green':'amber'}><CircleDot size={12}/> {marketState}</Badge>
-            <p>{overview&&<>Nifty 50 closed <b className={mark(overview.pct)}>{pct(overview.pct)}</b> versus the prior session.</>} {lead?.signal&&<>The strongest directional reading in this snapshot was <b>{lead.symbol}</b> ({lead.signal.strength}/100).</>}</p>
+            <p>Nifty 50 closed <b className={mark(overview.pct)}>{pct(overview.pct)}</b> versus the prior session. {lead?.signal&&<>The strongest directional reading in this snapshot was <b>{lead.symbol}</b> ({lead.signal.strength}/100).</>}</p>
             <TextLink to="/assistant">Ask Alpha AI <ArrowRight size={13}/></TextLink></div>
-        </section>
+        </section>}
       </div>
       <div className="dashboard-grid lower"><Heatmap market={market}/><Movers market={market}/></div>
       <section className="panel news-preview"><PanelHeader icon={<Radio size={17}/>} title="Regulatory wire" sub="Official RBI and SEBI releases"><TextLink to="/news">News terminal <ArrowRight size={13}/></TextLink></PanelHeader>
