@@ -26,7 +26,7 @@ def main():
         page.get_by_role("button", name="Create an account").click()
         expect(page.get_by_role("heading", name="Create your account")).to_be_visible()
         page.get_by_label("Email address").fill(f"railway-smoke-{time.time_ns()}@example.test")
-        page.get_by_label("Password", exact=True).fill("Test-only-passphrase-2026")
+        page.get_by_label("Password").fill("Test-only-passphrase-2026")
         page.get_by_role("button", name="Create account", exact=True).click()
         expect(page.get_by_role("heading", name="Market overview")).to_be_visible()
         response = page.request.get(ORIGIN + "/api/market?mode=auto")
