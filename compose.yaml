@@ -1,0 +1,17 @@
+services:
+  terminal:
+    build: .
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      ALPHA_PREVIEW: "${ALPHA_PREVIEW:-0}"
+      ALPHA_OPEN_REGISTRATION: "${ALPHA_OPEN_REGISTRATION:-0}"
+      ALPHA_COOKIE_SECURE: "${ALPHA_COOKIE_SECURE:-1}"
+      ALPHA_PUBLIC_ORIGIN: "${ALPHA_PUBLIC_ORIGIN:-}"
+      ALPHA_FERNET_KEY: "${ALPHA_FERNET_KEY:-}"
+      ALPHA_UPSTOX_REFRESH_MINUTES: "${ALPHA_UPSTOX_REFRESH_MINUTES:-30}"
+      ALPHA_ARCHIVE: /var/lib/alpha/archive.json.gz
+    volumes:
+      - alpha_state:/var/lib/alpha
+volumes:
+  alpha_state:
